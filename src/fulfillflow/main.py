@@ -1,4 +1,4 @@
-cat > src/fulfillflow/main.py <<'EOF'
+
 from fastapi import FastAPI
 
 app = FastAPI(
@@ -9,4 +9,3 @@ app = FastAPI(
 @app.get("/health")
 def health_check():
     return {"status": "ok"}
-EOF
