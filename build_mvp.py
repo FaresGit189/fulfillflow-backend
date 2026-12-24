@@ -380,7 +380,7 @@ for dependency in dependencies:
     if dependency not in content:
         content = content.replace(
             '    "alembic>=1.14,<2",',
-            '    "alembic>=1.14,<2",\\n    ' + dependency,
+            '    "alembic>=1.14,<2",\n    ' + dependency,
         )
 
 path.write_text(content)

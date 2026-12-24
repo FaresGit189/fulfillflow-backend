@@ -6,6 +6,7 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://fulfillflow:localdev@db:5432/fulfillflow
       REDIS_URL: redis://redis:6379/0
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY in .env}
     depends_on:
       db:
         condition: service_healthy

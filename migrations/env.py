@@ -1,3 +1,4 @@
+from fulfillflow.commerce.models import Product, Inventory, Order, OrderItem
 from fulfillflow.modules.users.models import User
 from fulfillflow.modules.organizations.membership_models import OrganizationMembership
 from logging.config import fileConfig
