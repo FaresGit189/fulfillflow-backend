@@ -101,6 +101,9 @@ def adjust_inventory(organization_id: uuid.UUID, product_id: uuid.UUID, payload:
         raise HTTPException(status_code=404, detail="Inventory not found")
     if stock.on_hand + payload.delta < stock.reserved:
         raise HTTPException(status_code=409, detail="Adjustment would reduce stock below reserved quantity")
+    if payload.delta == 0:
+        raise HTTPException(status_code=422, detail="Inventory adjustment cannot be zero")
+
     stock.on_hand += payload.delta
     db.commit()
     return inventory_read(stock)

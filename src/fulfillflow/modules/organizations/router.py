@@ -45,18 +45,18 @@ def create_organization(
     user: User = Depends(current_user),
 ):
     organization = Organization(name=payload.name, slug=payload.slug)
-    db.add(organization)
-    db.flush()
-
-    db.add(
-        OrganizationMembership(
-            organization_id=organization.id,
-            user_id=user.id,
-            role="owner",
-        )
-    )
 
     try:
+        db.add(organization)
+        db.flush()
+
+        db.add(
+            OrganizationMembership(
+                organization_id=organization.id,
+                user_id=user.id,
+                role="owner",
+            )
+        )
         db.commit()
     except IntegrityError:
         db.rollback()
