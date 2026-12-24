@@ -1,3 +1,4 @@
+from fulfillflow.modules.organizations.router import router as organizations_router
 
 from fastapi import FastAPI
 
@@ -9,3 +10,5 @@ app = FastAPI(
 @app.get("/health")
 def health_check():
     return {"status": "ok"}
+
+app.include_router(organizations_router)
