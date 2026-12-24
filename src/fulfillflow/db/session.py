@@ -9,6 +9,7 @@ from sqlalchemy.orm import sessionmaker
 def get_session_factory():
     database_url = os.environ["DATABASE_URL"]
     engine = create_engine(database_url, pool_pre_ping=True)
+
     return sessionmaker(
         bind=engine,
         autoflush=False,
@@ -17,5 +18,7 @@ def get_session_factory():
 
 
 def get_db():
-    with get_session_factory()() as session:
+    session_factory = get_session_factory()
+
+    with session_factory() as session:
         yield session
