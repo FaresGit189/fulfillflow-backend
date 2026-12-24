@@ -13,7 +13,8 @@ from fulfillflow.modules.organizations.models import Organization
 
 
 @pytest.fixture
-def client():
+def client(monkeypatch):
+    monkeypatch.setenv("JWT_SECRET_KEY", "test-only-secret-at-least-32-bytes-long")
     engine = create_engine(
         "sqlite+pysqlite:///:memory:",
         connect_args={"check_same_thread": False},
@@ -30,6 +31,11 @@ def client():
 
     try:
         with TestClient(app) as test_client:
+            registration = test_client.post("/users", json={"email": "tester@example.com", "password": "TestPassword123!"})
+            assert registration.status_code == 201, registration.text
+            login = test_client.post("/users/login", json={"email": "tester@example.com", "password": "TestPassword123!"})
+            assert login.status_code == 200, login.text
+            test_client.headers.update({"Authorization": "Bearer " + login.json()["access_token"]})
             yield test_client
     finally:
         app.dependency_overrides.clear()

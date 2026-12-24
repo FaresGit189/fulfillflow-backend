@@ -28,7 +28,7 @@ def session():
 
 
 def test_user_can_join_multiple_organizations(session):
-    user = User(email="alice@example.com")
+    user = User(email="alice@example.com", password_hash="test-only-hash")
     org1 = Organization(name="Company One", slug="company-one")
     org2 = Organization(name="Company Two", slug="company-two")
     session.add_all([user, org1, org2])
@@ -44,7 +44,7 @@ def test_user_can_join_multiple_organizations(session):
 
 
 def test_duplicate_membership_rejected(session):
-    user = User(email="bob@example.com")
+    user = User(email="bob@example.com", password_hash="test-only-hash")
     org = Organization(name="Company", slug="company")
     session.add_all([user, org])
     session.flush()
